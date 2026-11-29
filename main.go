@@ -1,8 +1,16 @@
 package main
 
-import "github.com/gofiber/fiber/v2"
+import (
+	"fiber-rest/dal"
+	"fiber-rest/database"
+
+	"github.com/gofiber/fiber/v2"
+)
 
 func main() {
+
+	database.Connect()
+	database.DB.AutoMigrate(&dal.Todo{})
 
 	app := fiber.New()
 
