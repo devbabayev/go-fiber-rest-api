@@ -3,9 +3,13 @@ package main
 import (
 	"fiber-rest/dal"
 	"fiber-rest/database"
+	"fmt"
 
+	"github.com/go-playground/validator/v10"
 	"github.com/gofiber/fiber/v2"
 )
+
+var validate = validator.New()
 
 func main() {
 
@@ -19,24 +23,36 @@ func main() {
 	})
 
 	type TodoCreate struct {
-		Title string
+		Title string `validate:"required"`
 	}
 
 	app.Post("/todos", func(c *fiber.Ctx) error {
 		t := new(TodoCreate)
 
 		if err := c.BodyParser(t); err != nil {
-			return err
+			return c.Status(400).JSON(fiber.Map{
+				"message": "Bad Request",
+			})
+		}
+
+		if err := validate.Struct(t); err != nil {
+
+			valErr := err.(validator.ValidationErrors)[0]
+			message := fmt.Sprintf("Field: '%s', failed on '%s' with your value: '%s'", valErr.Field(), valErr.Tag(), valErr.Value())
+
+			return c.Status(400).JSON(fiber.Map{
+				"message": message,
+			})
 		}
 
 		newTodo := dal.Todo{
 			Title: t.Title,
 		}
 
-		res := database.DB.Create(&newTodo)
-
-		if res.Error != nil {
-			return res.Error
+		if res := database.DB.Create(&newTodo); res.Error != nil {
+			return c.Status(500).JSON(fiber.Map{
+				"message": "Failed to create todo",
+			})
 		}
 
 		return c.JSON(fiber.Map{
