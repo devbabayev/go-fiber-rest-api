@@ -13,6 +13,8 @@ The project covers the fundamentals of backend API development, including HTTP m
 - HTTP status codes and custom error responses
 - Request validation
 - SQLite database integration with GORM
+- Docker containerization with multi-stage builds
+- Persistent database storage using Docker Volumes
 
 ## Tech Stack
 
@@ -22,12 +24,15 @@ The project covers the fundamentals of backend API development, including HTTP m
 - **Database:** SQLite
 - **Validation:** Go Playground Validator
 - **API Testing:** Postman
+- **Containerization:** Docker
+- **Orchestration:** Docker Compose
 
 ## Getting Started
 
 ### Prerequisites
 
 - Go installed on your machine
+- Docker Desktop (for Docker setup)
 
 ### Installation
 
@@ -37,11 +42,33 @@ cd <project-directory>
 go mod download
 ```
 
-### Run the Application
+### Run Locally
 
 ```bash
 go run .
 ```
+
+## Run with Docker
+
+Build and start the application:
+
+```bash
+docker compose up -d --build
+```
+
+Stop the application:
+
+```bash
+docker compose down
+```
+
+View application logs:
+
+```bash
+docker compose logs -f
+```
+
+The application uses Docker Compose to manage the container and a persistent Docker Volume for SQLite database storage.
 
 ## API Operations
 
