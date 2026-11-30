@@ -25,6 +25,6 @@ func main() {
 	app.Put("/todos/:todoID", services.UpdateTodo)
 	app.Delete("/todos/:todoID", services.DeleteTodo)
 
-	app.Listen("localhost:3000")
+	app.Listen(":3000")
 
 }
