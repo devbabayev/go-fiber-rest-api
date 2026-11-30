@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: go-fiber-container
+    ports:
+      - "3000:3000"
+    volumes:
+      - go-fiber-data:/app
+    restart: unless-stopped
+
+volumes:
+  go-fiber-data:
